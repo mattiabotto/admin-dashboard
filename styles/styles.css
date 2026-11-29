@@ -10,10 +10,11 @@
 
 body {
   background-color: black;
+  font-family: "Roboto", "Arial", sans-serif;
 }
 
 .container {
-  min-height: 105vh;
+  min-height: 100vh;
   max-width: 1224px;
   margin: 0 auto;
   display: grid;
@@ -24,6 +25,58 @@ body {
 .sidebar {
   background-color: var(--light-blue);
   grid-row: 1 / -1;
+  color: var(--light-color);
+  font-weight: 600;
+  padding: 1rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar>*:not(.last) {
+  margin-bottom: 3rem;
+}
+
+/* Icon + link inline layout */
+.sidebar .nav-item {
+  display: flex;
+}
+
+.sidebar .nav-item.home {
+  align-items: center;
+  gap: .8rem;
+  margin-left: 0;
+}
+
+.sidebar h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: var(--light-color);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+
+  align-items: flex-start;
+  gap: 1.2rem;
+  margin-left: .5rem;
+}
+
+.sidebar .icon {
+  fill: currentColor;
+}
+
+.sidebar .home>.icon {
+  height: 2.5rem;
+}
+
+.sidebar ul .icon {
+  height: 1.4rem;
+  transform: translateY(1px);
 }
 
 header {
