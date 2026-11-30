@@ -194,4 +194,62 @@ header .actions {
 
 main {
   background-color: var(--secondary-bg-color);
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  grid-template-rows: 1fr 1fr;
+  gap: 1rem;
+
+  padding: 1.5rem 1rem;
+}
+
+main .card {
+  background-color: var(--light-color);
+  box-shadow: 2px 2px 4px #ccc;
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
+main .projects {
+  grid-row: 1 / -1;
+}
+
+.announcements h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: .5rem;
+}
+
+.announcements .card {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1rem;
+  max-height: 40vh;
+}
+
+.announcement {
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 1rem;
+}
+
+.announcement:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.announcement h3 {
+  font-size: .75rem;
+}
+
+.announcement p {
+  /* Allow text truncation */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  /* For compatibility */
+  line-clamp: 3;
+
+  font-size: .6rem;
+  color: var(--secondary-dark-color);
 }
