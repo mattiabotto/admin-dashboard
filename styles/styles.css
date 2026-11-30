@@ -207,7 +207,7 @@ main {
   background-color: var(--secondary-bg-color);
   display: grid;
   grid-template-columns: 1fr 250px;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: auto 1fr;
   gap: 1rem;
 
   padding: 1.5rem;
@@ -220,14 +220,48 @@ main .card {
   padding: 1.5rem;
 }
 
-main .projects {
-  grid-row: 1 / -1;
-}
-
 main h2 {
   font-size: 1.1rem;
   font-weight: 600;
   margin-bottom: .5rem;
+}
+
+main .projects {
+  grid-row: 1 / -1;
+}
+
+.projects .card-container {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.projects .card {
+  border-left: .5rem solid var(--orange);
+  display: grid;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.projects .card h3 {
+  font-size: 1rem;
+}
+
+.projects .card p {
+  font-size: .9rem;
+  color: var(--secondary-dark-color);
+}
+
+.projects .card .actions {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.projects .card .icon {
+  height: 1.5rem;
+  fill: #333;
 }
 
 .announcements .card {
@@ -265,6 +299,10 @@ main h2 {
   color: var(--secondary-dark-color);
 }
 
+.trending {
+  margin-top: .5rem;
+}
+
 .trending .card {
   display: grid;
   grid-template-columns: 1fr;
@@ -276,18 +314,20 @@ main h2 {
 .trending .trend {
   display: grid;
   grid-template-columns: 3.5rem 1fr;
-  grid-template-rows: minmax(auto, 45%) auto;
+  grid-template-rows: 1fr 1fr;
   font-weight: 400;
   font-size: .8rem;
 }
 
 .trend p:first-of-type {
   font-weight: 500;
+  align-self: flex-end;
 }
 
 .trend p:last-of-type {
   font-size: .7rem;
   color: var(--secondary-dark-color);
+  align-self: flex-start;
 }
 
 .trend .round-img {
