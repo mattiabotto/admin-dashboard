@@ -6,6 +6,8 @@
   --primary-dark-color: black;
   --secondary-dark-color: #636363;
   --light-color: white;
+  --avatar-big-size: 4rem;
+  --avatar-small-size: 2.5rem;
 }
 
 a {
@@ -84,9 +86,6 @@ body {
 }
 
 header {
-  --avatar-big-size: 4rem;
-  --avatar-small-size: 2.5rem;
-
   background-color: var(--primary-bg-color);
   display: grid;
   grid-template-columns: minmax(250px, 1fr) 300px;
@@ -143,6 +142,10 @@ header .greet {
   font-weight: 700;
 }
 
+.greet .profile-img {
+  grid-row: 1 / -1;
+}
+
 .greet p:first-of-type {
   font-size: .7rem;
   align-self: flex-end;
@@ -161,21 +164,25 @@ header .actions {
   gap: 1.5rem;
 }
 
-.profile-img {
+.round-img {
   border-radius: 50%;
-  background-image: url(../img/Penguin-Icon.svg);
   background-size: contain;
 }
 
-.profile-img.small {
+.profile-img {
+  background-image: url(../img/Penguin-Icon.svg);
+}
+
+
+
+.round-img.small {
   height: var(--avatar-small-size);
   width: var(--avatar-small-size);
 }
 
-.profile-img.big {
+.round-img.big {
   height: var(--avatar-big-size);
   width: var(--avatar-big-size);
-  grid-row: 1 / -1;
 }
 
 .btn {
@@ -199,11 +206,11 @@ header .actions {
 main {
   background-color: var(--secondary-bg-color);
   display: grid;
-  grid-template-columns: 1fr 270px;
+  grid-template-columns: 1fr 250px;
   grid-template-rows: 1fr 1fr;
   gap: 1rem;
 
-  padding: 1.5rem 1rem;
+  padding: 1.5rem;
 }
 
 main .card {
@@ -217,7 +224,7 @@ main .projects {
   grid-row: 1 / -1;
 }
 
-.announcements h2 {
+main h2 {
   font-size: 1.1rem;
   font-weight: 600;
   margin-bottom: .5rem;
@@ -256,4 +263,50 @@ main .projects {
 
   font-size: .6rem;
   color: var(--secondary-dark-color);
+}
+
+.trending .card {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-height: 50vh;
+}
+
+.trending .trend {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  grid-template-rows: minmax(auto, 45%) auto;
+  font-weight: 400;
+  font-size: .8rem;
+}
+
+.trend p:first-of-type {
+  font-weight: 500;
+}
+
+.trend p:last-of-type {
+  font-size: .7rem;
+  color: var(--secondary-dark-color);
+}
+
+.trend .round-img {
+  grid-row: 1 / -1;
+}
+
+/* Background images */
+.trend:nth-of-type(1) .round-img {
+  background-image: url('https://api.dicebear.com/11.x/dogs/svg?seed=owrl5524');
+}
+
+.trend:nth-of-type(2) .round-img {
+  background-image: url('../img/Penguin-Icon.svg');
+}
+
+.trend:nth-of-type(3) .round-img {
+  background-image: url('https://api.dicebear.com/11.x/bottts/svg?backgroundColor=ff5d8f,ffb703,43aa8b,4d96ff,b57bff&seed=06oyn46v');
+}
+
+.trend:nth-of-type(4) .round-img {
+  background-image: url('https://api.dicebear.com/11.x/shadows/svg?backgroundColor=101216&inkColor=3b4380&seed=28qk43g0');
 }
