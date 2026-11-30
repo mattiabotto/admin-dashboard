@@ -29,6 +29,18 @@ body {
   grid-template-rows: 150px 1fr;
 }
 
+.icon:not(.no-hover):hover,
+.profile-img.small:hover {
+  transform: scale(1.1);
+  transition: all 0.1s;
+}
+
+.announcement:hover,
+.trend:hover {
+  transform: scale(1.05);
+  transition: all 0.1s;
+}
+
 .sidebar {
   background-color: var(--light-blue);
   grid-row: 1 / -1;
@@ -55,6 +67,11 @@ body {
   align-items: center;
   gap: .8rem;
   margin-left: 0;
+}
+
+.sidebar li:not(.home):hover {
+  transform: scale(1.1) translateX(10px);
+  transition: all 0.1s;
 }
 
 .sidebar h1 {
@@ -210,7 +227,7 @@ main {
   grid-template-rows: auto 1fr;
   gap: 1rem;
 
-  padding: 1.5rem;
+  padding: 1.5rem 1.5rem 3rem;
 }
 
 main .card {
